@@ -891,8 +891,7 @@ function renderMap() {
 
     <section class="container section-space">
       <div class="info-strip" style="margin-bottom:18px;">
-        <strong>Importante:</strong> os trajetos foram extraídos do Bus2.
-        O mapa não rastreia os ônibus em tempo real.
+        <strong>Importante:</strong>Baseado nos itinerários públicos do transporte urbano de Santa Cruz do Sul
       </div>
 
       <style>
