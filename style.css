@@ -1589,3 +1589,80 @@ html[data-theme="dark"] .filter-panel select:disabled {
     background: #111923 !important;
     color: #6c7f93 !important;
 }
+
+/* =====================================
+   FONTES OFICIAIS - PÁGINA SOBRE
+===================================== */
+
+.about-sources-card {
+  grid-column: 1 / -1;
+}
+
+.source-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 22px;
+}
+
+.source-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 20px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: .2s ease;
+}
+
+.source-link:hover {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+  transform: translateY(-3px);
+}
+
+.source-icon {
+  font-size: 28px;
+}
+
+.source-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.source-content strong {
+  color: var(--navy);
+  font-size: 15px;
+}
+
+.source-content small {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.source-action {
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.source-note {
+  margin-top: 20px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* CELULARES */
+@media (max-width: 600px) {
+  .source-links {
+    grid-template-columns: 1fr;
+  }
+
+  .about-sources-card {
+    grid-column: auto;
+  }
+}

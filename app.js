@@ -916,6 +916,10 @@ function renderMap() {
 /* =========================================
    PÁGINA SOBRE
 ========================================= */
+/* =========================================
+   PÁGINA SOBRE
+========================================= */
+
 function renderAbout() {
   app.innerHTML = `
     ${pageHeading(
@@ -923,7 +927,9 @@ function renderAbout() {
       "Sobre o RotaBus",
       "Uma forma simples de consultar informações do transporte coletivo."
     )}
+
     <section class="container section-space about-layout">
+
       <article class="about-card">
         <span class="eyebrow">NOSSO OBJETIVO</span>
         <h2>Seu caminho começa aqui!</h2>
@@ -934,6 +940,7 @@ function renderAbout() {
           de partida e chegada.
         </p>
       </article>
+
       <article class="about-card">
         <span class="eyebrow">DADOS E LIMITAÇÕES</span>
         <h2>Informações de horários</h2>
@@ -949,6 +956,7 @@ function renderAbout() {
           e paradas cadastrados para as viagens disponíveis.
         </p>
       </article>
+
       <article class="about-card">
         <span class="eyebrow">TECNOLOGIAS</span>
         <h2>Desenvolvimento</h2>
@@ -958,6 +966,58 @@ function renderAbout() {
           para carregar e organizar as informações do arquivo JSON.
         </p>
       </article>
+
+      <!-- FONTES OFICIAIS -->
+      <article class="about-card about-sources-card">
+
+        <span class="eyebrow">INFORMAÇÕES E CONSULTAS</span>
+        <h2>Fontes oficiais</h2>
+
+        <p>
+          Consulte também os canais oficiais do transporte
+          coletivo de Santa Cruz do Sul para encontrar
+          informações e possíveis atualizações.
+        </p>
+
+        <div class="source-links">
+
+          <a
+            href="https://www.santacruz.rs.gov.br/conteudo/transporte-coletivo"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="source-link"
+          >
+            <span class="source-icon">🏛️</span>
+            <span class="source-content">
+              <strong>Prefeitura de Santa Cruz do Sul</strong>
+              <small>Informações oficiais sobre o transporte coletivo.</small>
+              <span class="source-action">Acessar site →</span>
+            </span>
+          </a>
+
+          <a
+            href="https://tcsconsorcio.com.br/index.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="source-link"
+          >
+            <span class="source-icon">🚌</span>
+            <span class="source-content">
+              <strong>Consórcio TCS</strong>
+              <small>Site oficial do consórcio responsável pelo transporte.</small>
+              <span class="source-action">Acessar site →</span>
+            </span>
+          </a>
+
+        </div>
+
+        <p class="source-note">
+          O RotaBus é um projeto independente e não possui
+          vínculo oficial com a Prefeitura ou com o Consórcio TCS.
+        </p>
+
+      </article>
+
     </section>
   `;
 }
