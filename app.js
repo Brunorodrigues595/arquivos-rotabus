@@ -1068,3 +1068,79 @@ function initTheme() {
   }
 }
 initTheme();
+
+
+/* =========================================
+   BOTÃO FLUTUANTE - SUGESTÕES E AVISOS
+========================================= */
+
+function initFeedbackButton() {
+  if (document.getElementById("feedbackButton")) return;
+
+  const formUrl = "https://docs.google.com/forms/d/e/1FAIpQLSfhGvATIOENatiKI-farXAnZYx18dyUBUYZjv-40j7b9fQ49w/viewform?embedded=true";
+
+  const feedbackHTML = `
+    <button id="feedbackButton" class="feedback-button" aria-label="Enviar sugestão">
+      <span>💬</span>
+      <span>Enviar sugestão</span>
+    </button>
+
+    <div id="feedbackModal" class="feedback-modal" aria-hidden="true">
+      <div class="feedback-overlay"></div>
+
+      <section class="feedback-window" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
+        <header class="feedback-header">
+          <div>
+            <span class="feedback-eyebrow">AJUDE A MELHORAR</span>
+            <h2 id="feedbackTitle">Sugestões e avisos</h2>
+            <p>Conte para nós o que podemos melhorar no RotaBus.</p>
+          </div>
+
+          <button id="closeFeedback" class="feedback-close" aria-label="Fechar formulário">
+            &times;
+          </button>
+        </header>
+
+        <iframe
+          src="${formUrl}"
+          title="Formulário de sugestões do RotaBus"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin">
+        </iframe>
+      </section>
+    </div>
+  `;
+
+  document.body.insertAdjacentHTML("beforeend", feedbackHTML);
+
+  const button = document.getElementById("feedbackButton");
+  const modal = document.getElementById("feedbackModal");
+  const close = document.getElementById("closeFeedback");
+  const overlay = modal.querySelector(".feedback-overlay");
+
+  function openModal() {
+    modal.classList.add("active");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    close.focus();
+  }
+
+  function closeModal() {
+    modal.classList.remove("active");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    button.focus();
+  }
+
+  button.addEventListener("click", openModal);
+  close.addEventListener("click", closeModal);
+  overlay.addEventListener("click", closeModal);
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && modal.classList.contains("active")) {
+      closeModal();
+    }
+  });
+}
+
+initFeedbackButton();
