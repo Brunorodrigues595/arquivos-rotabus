@@ -57,7 +57,7 @@ function lineCard(line) {
         Linha ${escapeHTML(line.linha)} — ${escapeHTML(line.nome)}
       </h3>
       <p>
-        ${getAllDepartures(line)} partida(s) cadastradas no arquivo.
+        ${getAllDepartures(line)} partida(s) cadrastradas
       </p>
       <a class="text-link"
          href="horarios.html?linha=${encodeURIComponent(line.linha)}">
@@ -311,7 +311,7 @@ function renderLines() {
       <div class="list-meta" id="lineCount"></div>
       <div class="line-grid" id="lineResults"></div>
       <div class="info-strip">
-        As linhas e horários são provenientes do arquivo JSON fornecido.
+        As linhas e horários são provenientes do arquivo fornecido.
         Consulte a validade de cada tabela.
       </div>
     </section>
