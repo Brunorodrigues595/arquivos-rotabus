@@ -707,7 +707,7 @@ function renderMap() {
       <section class="map-tracking-card" aria-label="Estimativa da posição do ônibus">
         <div class="map-tracking-head">
           <h2>🚌 Acompanhamento estimado</h2>
-          <span class="map-tracking-badge">SEM GPS REAL</span>
+          <span class="map-tracking-badge">SEM GPS REAL (AINDA ESTÁ EM TESTES! NÃO CONFIE 100%) </span>
         </div>
         <div id="mapTrackingStatus" aria-live="polite">
           <div class="map-tracking-message">
